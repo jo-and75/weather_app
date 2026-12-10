@@ -12,11 +12,15 @@
     </header>
 
     <main> 
-        <form id="form"> 
-            <label for="search">Search for any city worldwide and explore its weather forecast: </label>
-            <input type="search" name="search" id="search">
-        
+        <form id="form" novalidate> 
+            <label for="search">
+                <span>Search for any city worldwide and explore its weather forecast: *</span>
+                <input type="search" name="search" id="search" required minlength="1">
+            </label>
+            <button type="submit">Search</button>
         </form>
+        <span class="error" aria-live="polite"></span> 
+
     </main>
     
     <footer></footer>

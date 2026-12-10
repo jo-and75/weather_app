@@ -8,7 +8,7 @@ export class weatherData{
     } 
 
     buildUrl(){  
-        return this.#host + this.#path + this.location;
+        return this.#host + this.#path + this.location + '?include=current';
     }
 
     async getWeather(){ 

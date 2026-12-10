@@ -1,0 +1,15 @@
+/*styles.css*/ 
+/* *{ 
+    background-color: brown;
+} */
+
+form{ 
+    display: block;
+}
+
+.error{ 
+    width: 3000px;
+    /* height: 10vh; */
+    border: solid green;
+    color: black;
+}
