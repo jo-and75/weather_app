@@ -12,7 +12,7 @@ export class weatherData{
     }
 
     async getWeather(){ 
-        const response = await fetch(this.buildUrl); 
+        const response = await fetch(this.buildUrl()); 
         return response;
     }
 
