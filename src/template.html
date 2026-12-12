@@ -8,21 +8,28 @@
 </head>
 <body>
     <header>
-        <nav></nav>
-    </header>
-
-    <main> 
         <form id="form" novalidate> 
             <label for="search">
                 <span>Search for any city worldwide and explore its weather forecast: *</span>
                 <input type="search" name="search" id="search" required minlength="1">
             </label>
             <button type="submit">Search</button>
+            <button type="button" id="settings">Settings</button>
         </form>
         <span class="error" aria-live="polite"></span> 
+    </header>
 
+    <main id="content"> 
+        <section > 
+        
+        </section>
     </main>
-    
+    <article id="settingsLst">
+        <ul>
+            <li id="temp"><img src="" alt=""></li> 
+            <li id="speed"><img src="" alt=""></li>
+        </ul>
+    </article>
     <footer></footer>
 </body>
 </html>

@@ -7,8 +7,16 @@ export class weatherData{
         this.location = location;
     } 
 
-    buildUrl(){  
-        return this.#host + this.#path + this.location + '?include=current';
+
+    buildUrl() {
+        const elements = ['datetime','temp','tempmin','tempmax','feelslike','conditions','icon','precipprob','windspeed','windgust','pressure','humidity','uvindex','sunrise','sunset'];
+
+        return this.#host+this.#path+this.location +
+                '?unitGroup=metric&contentType=json' +
+                '&include=days,current' +
+                `&elements=${elements.join(',')}`;
+    
+  
     }
 
     async getWeather(){ 

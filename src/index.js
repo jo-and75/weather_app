@@ -1,7 +1,6 @@
 //index.js 
 import './styles.css'
-import {weatherData} from './weather.js'; 
-import {form,inputError,input} from './dom.js'
+import {form,inputError,input,fetchWeather} from './dom.js'
 
 
 form.addEventListener('submit',function(event){
@@ -12,7 +11,6 @@ form.addEventListener('submit',function(event){
         inputError.textContent = '';
         fetchWeather(encodeURIComponent(input.value))
         form.reset();
-
     } 
 
 })
@@ -23,13 +21,3 @@ function showError(){
     } 
 }
 
-async function fetchWeather(city){ 
-    const result = new weatherData(city);
-    const response = await result.getWeather(); 
-    if(!response.ok){ 
-        console.log('Failed\n' + response.message)
-    }else{ 
-        const data = await response.json()
-        console.log(data);
-    }
-}
