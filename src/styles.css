@@ -1,35 +1,317 @@
-/*styles.css*/ 
+/* styles.css */
 
-form{ 
-    display: block;
+/* ---------- Theme variables (your JS toggles body.light / body.dark) ---------- */
+body.light {
+  --bg: whitesmoke;
+  --surface: #ebedf0;
+  --text: #1c2333;
+  --muted: #6b7587;
+  --accent: #2864e8;
 }
 
-.error{ 
-    width: 3000px;
-    /* height: 10vh; */
-    color: white;
-    background-color: red;
-} 
-
-#top{ 
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
+body.dark {
+  --bg: rgb(64, 58, 58);
+  --surface: rgb(80, 74, 74);
+  --text: whitesmoke;
+  --muted: #bdb6b6;
+  --accent: #5b8cff;
 }
 
-#mid{ 
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-#bottom{ 
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-} 
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Poppins, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.4;
+}
 
-#top,#mid,#bottom{ 
-    border: solid black;
-} 
+header,
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
 
-li{ 
-list-style-type:none;
+/* hide a section until the JS has filled it */
+#top:empty,
+#mid:empty,
+#bottom:empty {
+  display: none;
+}
+
+/* ---------- Search form ---------- */
+header {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+form label {
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+form label span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input[type="search"] {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+input[type="search"]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button[type="submit"] {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.error {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #fde8e8;
+  color: #9b1c1c;
+  font-size: 0.9rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+/* ---------- Settings dropdown ----------
+   Your JS sets display:none / display:flex inline, so this only styles
+   the open state and positions it. Adjust `top` if your header height changes. */
+#settingsLst {
+  position: fixed;
+  top: 5.5rem;
+  right: max(1rem, calc((100vw - 1000px) / 2 + 1rem));
+  z-index: 10;
+  width: 13rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background-color: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+#settingsLst img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#settingsLst button {
+  width: calc(100% - 2.1rem);
+  text-transform: capitalize;
+}
+
+/* ---------- Top: current conditions ---------- */
+#top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    "temp  min   max"
+    "cons  feels feels";
+  align-items: end;
+  column-gap: 2rem;
+  padding: 2rem 0 1.5rem;
+}
+
+#top .temp {
+  grid-area: temp;
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#top .currCons {
+  grid-area: cons;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+#top .min {
+  grid-area: min;
+}
+
+#top .max {
+  grid-area: max;
+}
+
+#top .min,
+#top .max {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+#top .feelslike {
+  grid-area: feels;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ---------- Mid: detail tiles ---------- */
+#mid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem 1rem;
+  padding: 1.5rem 0;
+}
+
+#mid span {
+  white-space: pre-line; /* makes the \n in "Chance of rain:\n9%" break the line */
+  font-weight: 500;
+}
+
+/* reorder tiles with CSS only, no JS change */
+#mid .precip   { order: 1; }
+#mid .wind     { order: 2; }
+#mid .sunrise  { order: 3; }
+#mid .sunset   { order: 4; }
+#mid .uvIndex  { order: 5; }
+#mid .pressure { order: 6; }
+#mid .humidity { order: 7; }
+#mid .gust     { order: 8; }
+
+/* ---------- Bottom: three-day forecast ---------- */
+#bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1rem 0 3rem;
+}
+
+/* heading generated in CSS so the JS stays untouched */
+#bottom::before {
+  content: "This Week";
+  grid-column: 1 / -1;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  grid-template-areas:
+    "day  day   ."
+    "date month ."
+    "min  max   .";
+  column-gap: 0.4rem;
+  row-gap: 0.25rem;
+  align-items: baseline;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background-color: var(--surface);
+}
+
+.card .day {
+  grid-area: day;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* .card .date {
+  grid-area: date;
+  font-size: 0.9rem;
+  color: var(--muted);
+} */
+
+.card .month {
+  grid-area: month;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.card .min {
+  grid-area: min;
+}
+
+.card .max {
+  grid-area: max;
+}
+
+.card .min,
+.card .max {
+  margin-top: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  #top {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "temp  temp"
+      "cons  cons"
+      "min   max"
+      "feels feels";
+    row-gap: 0.5rem;
+  }
+
+  #top .feelslike {
+    text-align: left;
+  }
+
+  #top .temp {
+    font-size: 4rem;
+  }
+
+  #mid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #bottom {
+    grid-template-columns: 1fr;
+  }
 }

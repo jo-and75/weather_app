@@ -10,7 +10,6 @@ form.addEventListener('submit',function(event){
     } else{ 
         inputError.textContent = '';
         fetchWeather(encodeURIComponent(input.value))
-        form.reset();
     } 
 
 })
