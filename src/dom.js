@@ -147,26 +147,26 @@ function displayMidSec(data) {
   mid.append(
     createTile(
       "rain",
-      `Chance of rain:\n${Math.round(data.precipprob)}%`,
+      `Chance of rain\n${Math.round(data.precipprob)}%`,
       "precip",
     ),
-    createTile("wind", `Wind: \n${Math.round(data.windspeed)}km/h`, "wind"),
+    createTile("wind", `Wind \n${Math.round(data.windspeed)}km/h`, "wind"),
     createTile(
       "clear-day",
-      `UV index: \n${Math.round(data.uvindex)}`,
+      `UV index \n${Math.round(data.uvindex)}`,
       "uvIndex",
     ),
     createTile(
       "partly-cloudy-day",
-      `Sunrise: \n${data.sunrise.split(":").slice(0, 2).join(":")}`,
+      `Sunrise \n${data.sunrise.split(":").slice(0, 2).join(":")}`,
       "sunrise",
     ),
-    createTile(null, `Humidity: \n${Math.round(data.humidity)}%`, "humidity"),
-    createTile("wind", `Gust: \n${Math.round(data.windgust)}km/h`, "gust"),
-    createTile(null, `Pressure:\n ${Math.round(data.pressure)}pa`, "pressure"),
+    createTile(null, `Humidity \n${Math.round(data.humidity)}%`, "humidity"),
+    createTile("wind", `Gust \n${Math.round(data.windgust)}km/h`, "gust"),
+    createTile(null, `Pressure\n ${Math.round(data.pressure)}pa`, "pressure"),
     createTile(
       "partly-cloudy-night",
-      `Sunset: \n${data.sunset.split(":").slice(0, 2).join(":")}`,
+      `Sunset \n${data.sunset.split(":").slice(0, 2).join(":")}`,
       "sunset",
     ),
   );
