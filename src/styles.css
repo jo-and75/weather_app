@@ -1,7 +1,4 @@
 /*styles.css*/ 
-/* *{ 
-    background-color: brown;
-} */
 
 form{ 
     display: block;
@@ -12,4 +9,27 @@ form{
     /* height: 10vh; */
     color: white;
     background-color: red;
+} 
+
+#top{ 
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+}
+
+#mid{ 
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+}
+
+#bottom{ 
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+} 
+
+#top,#mid,#bottom{ 
+    border: solid black;
+} 
+
+li{ 
+list-style-type:none;
 }
