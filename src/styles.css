@@ -29,7 +29,13 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--text);
-  font-family: Poppins, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    Poppins,
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   line-height: 1.4;
 }
 
@@ -213,14 +219,30 @@ button[type="submit"] {
 }
 
 /* reorder tiles with CSS only, no JS change */
-#mid .precip   { order: 1; }
-#mid .wind     { order: 2; }
-#mid .sunrise  { order: 3; }
-#mid .sunset   { order: 4; }
-#mid .uvIndex  { order: 5; }
-#mid .pressure { order: 6; }
-#mid .humidity { order: 7; }
-#mid .gust     { order: 8; }
+#mid .precip {
+  order: 1;
+}
+#mid .wind {
+  order: 2;
+}
+#mid .sunrise {
+  order: 3;
+}
+#mid .sunset {
+  order: 4;
+}
+#mid .uvIndex {
+  order: 5;
+}
+#mid .pressure {
+  order: 6;
+}
+#mid .humidity {
+  order: 7;
+}
+#mid .gust {
+  order: 8;
+}
 
 /* ---------- Bottom: three-day forecast ---------- */
 #bottom {
@@ -314,7 +336,7 @@ button[type="submit"] {
   #bottom {
     grid-template-columns: 1fr;
   }
-} 
+}
 
 #mid > div {
   display: flex;
@@ -362,8 +384,16 @@ button[type="submit"] {
   height: 5rem;
   border-radius: 50%;
   background: conic-gradient(from 0deg, transparent 0 20%, var(--accent) 100%);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.4rem), #000 calc(100% - 0.4rem));
-          mask: radial-gradient(farthest-side, transparent calc(100% - 0.4rem), #000 calc(100% - 0.4rem));
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.4rem),
+    #000 calc(100% - 0.4rem)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.4rem),
+    #000 calc(100% - 0.4rem)
+  );
   animation: spin 1s linear infinite;
 }
 
@@ -381,17 +411,29 @@ button[type="submit"] {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(0.85); }
-  50%      { transform: scale(1.15); }
+  0%,
+  100% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.15);
+  }
 }
 
 @keyframes fade {
-  0%, 100% { opacity: 0.55; }
-  50%      { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
