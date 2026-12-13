@@ -1,7 +1,12 @@
 //index.js 
 import './styles.css'
-import {form,inputError,input,fetchWeather} from './dom.js'
+import {form,inputError,input,fetchWeather,temp} from './dom.js'
 
+// window.addEventListener('DOMContentLoaded', loadDefault);
+
+// function loadDefault(){
+//     fetchWeather(encodeURIComponent('Haifa',temp))
+// }
 
 form.addEventListener('submit',function(event){
     event.preventDefault();
@@ -9,7 +14,12 @@ form.addEventListener('submit',function(event){
         showError();
     } else{ 
         inputError.textContent = '';
-        fetchWeather(encodeURIComponent(input.value))
+        console.log(temp.textContent)
+        if(temp.textContent === 'celsius'){ 
+            fetchWeather(encodeURIComponent(input.value),'metric')
+        }else if (temp.textContent === 'fahrenheit'){ 
+            fetchWeather(encodeURIComponent(input.value),'us')
+        }
     } 
 
 })
