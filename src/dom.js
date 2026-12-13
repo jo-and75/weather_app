@@ -38,10 +38,13 @@ export async function fetchWeather(city,units){
         const response = await result.getWeather(); 
         inputError.textContent = '';
         const data = await response.json()
+        if(!response.ok){ 
+            throw new Error('City not found');
+        }
         console.log(data);
         displayInfo(data);  
     } catch(error){ 
-        inputError.textContent = 'Something went wrong, please try again';
+        inputError.textContent = error.message;
     }finally{ 
         loader.hidden = true;
     }
@@ -112,13 +115,6 @@ function createEl(tag, text, className) {
     return el;
 }
 
-function createImg(src, alt, className) {
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = alt;
-  img.classList.add(className);
-  return img;
-}
 
 function displayTopSec(data) {
 
@@ -172,9 +168,9 @@ function createCard(arr){
     article.classList.add('card');
     article.append(
         createEl('span',date.toLocaleDateString('en-US',{weekday:'short'}),'day'),  
-        createEl('span',`${date.getDate()}  ${date.toLocaleDateString('en-US',{month:'short'})}`,'month'),
-        createEl('span',`Min: ${Math.round(arr.tempmin)}${units} `,'min'),
-        createEl('span',`Max: ${Math.round(arr.tempmax)}${units} `,'max')  
+        createEl('span',`${date.getDate()} ${date.toLocaleDateString('en-US',{month:'short'})}`,'month'),
+        createEl('span',`Min: \n${Math.round(arr.tempmin)}${units} `,'min'),
+        createEl('span',`Max: \n${Math.round(arr.tempmax)}${units} `,'max')  
     ); 
     bottom.append(article);
 }

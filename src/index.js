@@ -2,12 +2,6 @@
 import './styles.css'
 import {form,inputError,input,fetchWeather,temp} from './dom.js'
 
-// window.addEventListener('DOMContentLoaded', loadDefault);
-
-// function loadDefault(){
-//     fetchWeather(encodeURIComponent('Haifa',temp))
-// }
-
 form.addEventListener('submit',function(event){
     event.preventDefault();
     if(!input.validity.valid){ 
